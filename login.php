@@ -1,6 +1,4 @@
 <?php
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
 require 'config.php';
 $error = "";
 
@@ -23,34 +21,39 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $error = "Invalid username or password.";
     }
 }
-
 $registered = isset($_GET['registered']);
 ?>
-
-<!DOCTYPE DOCUMENT html>
+<!DOCTYPE html>
 <html>
-
 <head>
     <meta charset="utf-8">
     <title>Login</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
     <header>
         <h1>Login</h1>
-        <nav><a href="register.php">Register</a></nav>
+        <nav>
+            <a href="register.php">Register</a>
+        </nav>
     </header>
 
-    <?php if ($registered): ?><div class="alert">Registration successful. Please login.</div><?php endif; ?>
-    <?php if ($error): ?><div class="alert"><?= htmlspecialchars($error) ?></div><?php endif; ?>
+    <?php if ($registered): ?>
+        <div class="alert">Registration successful. Please login.</div>
+    <?php endif; ?>
+
+    <?php if ($error): ?>
+        <div class="alert"><?php echo htmlspecialchars($error); ?></div>
+    <?php endif; ?>
 
     <form method="POST">
         <label>Username</label>
         <input type="text" name="username" required>
+        
         <label>Password</label>
         <input type="password" name="password" required>
+        
         <button class="btn btn-primary" type="submit">Login</button>
     </form>
 </body>
-
 </html>

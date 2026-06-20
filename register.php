@@ -6,7 +6,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $username = trim($_POST['username'] ?? '');
     $password = $_POST['password'] ?? '';
 
-    if ($username === '' || $password === '') {
+    if ($username === "" || $password === "") {
         $error = "All fields are required.";
     } else {
         $hash = password_hash($password, PASSWORD_DEFAULT);
@@ -22,15 +22,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 }
 ?>
-
-<!DOCTYPE DOCUMENT html>
+<!DOCTYPE html>
 <html>
-
 <head>
     <meta charset="utf-8">
     <title>Register</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
     <header>
         <h1>Register</h1>
@@ -39,15 +37,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         </nav>
     </header>
 
-    <?php if ($error): ?><div class="alert"><?= htmlspecialchars($error) ?></div><?php endif; ?>
+    <?php if ($error): ?>
+        <div class="alert"><?php echo htmlspecialchars($error); ?></div>
+    <?php endif; ?>
 
     <form method="POST">
         <label>Username</label>
         <input type="text" name="username" required>
+        
         <label>Password</label>
         <input type="password" name="password" required>
-        <button class="btn btn-primary" type="submit">Create account</button>
+        
+        <button class="btn btn-primary" type="submit">Create Account</button>
     </form>
 </body>
-
 </html>
